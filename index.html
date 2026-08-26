@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ff4f87">
+
+    <title>Birthday Surprise 🎂</title>
+
+    <!-- Main stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Decorative background blobs -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <main class="birthday-app">
+
+        <!-- =========================
+             SLIDE 1 - BIRTHDAY INTRO
+             ========================= -->
+        <section class="slide active" id="slide1">
+            <div class="glass-card intro-card">
+                <div class="eyebrow">🎂 A SPECIAL SURPRISE IS WAITING</div>
+
+                <p class="script-text">Today is all about...</p>
+
+                <h1 class="main-title">
+                    A Very Special<br>
+                    Birthday! 🎉
+                </h1>
+
+                <p class="subtitle">
+                    Get ready for a little birthday journey filled with smiles,
+                    memories and a special message made just for the birthday girl. ✨💖
+                </p>
+
+                <button class="btn" id="startBtn">
+                    Start the Surprise ✨ →
+                </button>
+            </div>
+        </section>
+
+        <!-- =============================
+             SLIDE 2 - ENTER HER NAME
+             ============================= -->
+        <section class="slide" id="slide2">
+            <div class="glass-card">
+                <div class="floating-emoji">💖</div>
+
+                <p class="script-text">First things first...</p>
+
+                <h2 class="main-title small-title">
+                    Who's the Birthday Girl?
+                </h2>
+
+                <p class="subtitle">
+                    Enter Your name below to personalise the rest of the surprise.
+                </p>
+
+                <div class="name-box">
+                    <input
+                        type="text"
+                        id="girlName"
+                        class="name-input"
+                        maxlength="35"
+                        placeholder="Enter birthday girl name..."
+                        autocomplete="off"
+                    >
+
+                    <p class="preview" id="preview">
+                        The surprise is waiting for her ✨
+                    </p>
+                </div>
+
+                <button class="btn" id="continueBtn">
+                    Continue →
+                </button>
+            </div>
+        </section>
+
+        <!-- =========================
+             SLIDE 3 - THREE PHOTOS
+             ========================= -->
+        <section class="slide" id="slide3">
+            <div class="glass-card photo-card">
+                <div class="eyebrow">📸 THREE BEAUTIFUL MEMORIES</div>
+
+                <p class="script-text" id="memoryName">
+                    For Our Birthday Girl
+                </p>
+
+                <p class="subtitle">
+                    A few lovely moments to make
+                    <strong id="photoName">her</strong>
+                    special day even more memorable. 💕
+                </p>
+
+                <div class="photo-grid">
+                    <!-- Change image name and caption here -->
+                    <article class="photo">
+                        <img src="WhatsApp Image 2026-08-25 at 6.27.40 PM.jpeg" alt="Birthday memory 1">
+                        <p class="caption">Cute &amp; Sweet 🌟</p>
+                    </article>
+
+                    <!-- Change image name and caption here -->
+                    <article class="photo">
+                        <img src="WhatsApp Image 2026-08-25 at 6.27.41 PM.jpeg" alt="Birthday memory 2">
+                        <p class="caption">Pookie Energy 🌸</p>
+                    </article>
+
+                    <!-- Add your third photo filename here -->
+                    <article class="photo">
+                        <img src="WhatsApp Image 2026-08-25 at 6.28.18 PM.jpeg" alt="Birthday memory 3">
+                        <p class="caption">Always Smiling 🎂</p>
+                    </article>
+                </div>
+
+                <button class="btn" id="letterBtn">
+                    One Last Surprise 💌 →
+                </button>
+            </div>
+        </section>
+
+        <!-- =========================
+             SLIDE 4 - BIRTHDAY LETTER
+             ========================= -->
+        <section class="slide" id="slide4">
+            <div class="glass-card letter-card">
+                <div class="eyebrow">💌 THE FINAL SURPRISE</div>
+
+                <h2 class="letter-title">Open Your Birthday Letter</h2>
+
+                <p class="mini-text">
+                    A special message, straight from the heart.
+                </p>
+
+                <div class="letter-message">
+                    <p>
+                        Dear <strong id="letterName">Birthday Girl</strong>, 💖
+                    </p>
+
+                    <p>
+                        Aapko toh zyada ache se jaanne ka mauka nahi mila,
+                        par aapse milkar bohot acha laga. You are truly a very
+                        sweet, cute aur energetic pookie didi ho aap! 😄😄
+                    </p>
+
+                    <p>
+                        Aur aap jis tarah hum dono ke saath maze leti ho,
+                        aur mere saath thoda bhoomii ko tease karti ho —
+                        it's super fun to watch. I absolutely love it! 😂✨
+                    </p>
+
+                    <p>
+                        Bas main Bhagwan se yahi pray karta hoon ki aap life mein
+                        hamesha khush rahein, aise hi hasti-muskurati rahein,
+                        aur apne saare goals aur dreams poore karein.
+                        May you achieve huge success in everything you do! 🎂🎉✨
+                    </p>
+
+                    <p>
+                        <strong>
+                            Once again, Happiesttttt Birthday Didi!❤️🧿🥳💗 Keep smiling, keep shining and always stay the amazing person you are! ✨
+                        </strong>
+                    </p>
+
+                    <p class="signature">With lots of good wishes ✨</p>
+                </div>
+
+                <div class="center">
+                    <button class="btn" id="celebrateBtn">
+                        Celebrate! 🎉
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Slide progress indicator -->
+    <div class="progress" aria-label="Slide progress">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+    </div>
+
+    <!-- Main JavaScript file -->
+    <script src="script.js"></script>
+</body>
+</html>

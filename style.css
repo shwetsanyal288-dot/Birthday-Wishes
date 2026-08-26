@@ -1,0 +1,441 @@
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;500;600;700;800&display=swap');
+
+/* ========================================
+   1. VARIABLES AND BASIC RESET
+======================================== */
+
+:root {
+    --pink: #ff4f87;
+    --purple: #8d5cff;
+    --gold: #ffc857;
+    --text: #3f2940;
+    --muted: #6d5669;
+    --glass: rgba(255, 255, 255, 0.38);
+    --white-border: rgba(255, 255, 255, 0.9);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Poppins', Arial, sans-serif;
+    color: var(--text);
+    overflow: hidden;
+    background: linear-gradient(
+        135deg,
+        #fff1f6 0%,
+        #f3efff 48%,
+        #fff8e9 100%
+    );
+}
+
+button,
+input {
+    font: inherit;
+}
+
+/* ========================================
+   2. ANIMATED GRADIENT BACKGROUND
+======================================== */
+
+.blob {
+    position: fixed;
+    border-radius: 50%;
+    opacity: 0.32;
+    pointer-events: none;
+    animation: drift 9s ease-in-out infinite alternate;
+}
+
+.blob-1 {
+    width: 280px;
+    height: 280px;
+    top: -90px;
+    left: -80px;
+    background: #ff8bb0;
+}
+
+.blob-2 {
+    width: 330px;
+    height: 330px;
+    right: -120px;
+    bottom: -110px;
+    background: #9e8cff;
+}
+
+.blob-3 {
+    width: 170px;
+    height: 170px;
+    top: 5%;
+    right: 10%;
+    background: #ffd56a;
+}
+
+@keyframes drift {
+    to {
+        transform: translate(40px, 25px) scale(1.08);
+    }
+}
+
+/* ========================================
+   3. SLIDES AND TRANSITIONS
+======================================== */
+
+.birthday-app {
+    position: relative;
+    height: 100svh;
+}
+
+.slide {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 22px;
+    overflow: auto;
+
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(70px) scale(0.97);
+    transition: 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.slide.active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(0) scale(1);
+}
+
+.slide.exit {
+    opacity: 0;
+    transform: translateX(-80px) scale(0.97);
+}
+
+/* ========================================
+   4. GLASSMORPHISM CARD
+======================================== */
+
+.glass-card {
+    position: relative;
+    width: min(900px, 100%);
+    padding: clamp(28px, 5vw, 60px);
+    overflow: hidden;
+    text-align: center;
+
+    background: var(--glass);
+    border: 1px solid var(--white-border);
+    border-radius: 32px;
+    box-shadow: 0 25px 80px rgba(99, 55, 104, 0.18);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+.eyebrow {
+    display: inline-block;
+    padding: 9px 16px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.85);
+    color: var(--pink);
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.script-text {
+    margin: 12px 0;
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(2.6rem, 7vw, 4.8rem);
+    color: #c63d76;
+}
+
+.main-title {
+    margin: 14px 0;
+    font-size: clamp(3.1rem, 10vw, 6.8rem);
+    font-weight: 800;
+    line-height: 0.95;
+
+    background: linear-gradient(90deg, var(--pink), var(--purple));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.small-title {
+    font-size: clamp(2.7rem, 8vw, 5.8rem);
+}
+
+.subtitle {
+    max-width: 650px;
+    margin: 0 auto;
+    line-height: 1.8;
+    color: var(--muted);
+}
+
+.floating-emoji {
+    font-size: 26px;
+    animation: pulse 1.8s infinite alternate;
+}
+
+@keyframes pulse {
+    to {
+        transform: scale(1.3);
+        opacity: 0.55;
+    }
+}
+
+/* ========================================
+   5. BUTTONS
+======================================== */
+
+.btn {
+    margin-top: 24px;
+    padding: 16px 29px;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    color: white;
+    font-size: 1rem;
+    font-weight: 700;
+
+    box-shadow: 0 15px 30px rgba(141, 92, 255, 0.28);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 20px 35px rgba(141, 92, 255, 0.35);
+}
+
+.center {
+    text-align: center;
+}
+
+/* ========================================
+   6. NAME INPUT
+======================================== */
+
+.name-box {
+    max-width: 540px;
+    margin: 26px auto 0;
+}
+
+.name-input {
+    width: 100%;
+    padding: 18px 22px;
+    border: 2px solid rgba(141, 92, 255, 0.18);
+    border-radius: 18px;
+    outline: none;
+
+    background: rgba(255, 255, 255, 0.82);
+    text-align: center;
+    font-size: 1.05rem;
+    font-weight: 600;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+    transition: border-color 0.2s ease;
+}
+
+.name-input:focus {
+    border-color: var(--purple);
+}
+
+.name-input.error {
+    border-color: var(--pink);
+}
+
+.preview {
+    min-height: 30px;
+    margin-top: 20px;
+    color: #8a7285;
+    font-size: 0.95rem;
+}
+
+.preview strong {
+    color: var(--pink);
+}
+
+/* ========================================
+   7. PHOTO GALLERY
+======================================== */
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 28px;
+}
+
+.photo {
+    padding: 9px;
+    overflow: hidden;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.85);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.1);
+}
+
+.photo:nth-child(1) {
+    transform: rotate(-3deg);
+}
+
+.photo:nth-child(2) {
+    transform: translateY(-10px) rotate(3deg);
+}
+
+.photo:nth-child(3) {
+    transform: rotate(-2deg);
+}
+
+.photo img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 18px;
+}
+
+.caption {
+    padding: 11px 4px 4px;
+    color: var(--pink);
+    font-weight: 700;
+}
+
+/* ========================================
+   8. BIRTHDAY LETTER
+======================================== */
+
+.letter-card {
+    max-width: 780px;
+    text-align: left;
+}
+
+.letter-card .eyebrow {
+    display: block;
+    width: fit-content;
+    margin: 0 auto;
+}
+
+.letter-title {
+    margin: 18px 0 8px;
+    text-align: center;
+    font-size: clamp(2rem, 5vw, 3.8rem);
+}
+
+.mini-text {
+    margin-bottom: 24px;
+    text-align: center;
+    color: #8a7285;
+}
+
+.letter-message {
+    padding: clamp(20px, 4vw, 40px);
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.42);
+    box-shadow: inset 0 0 0 1px white;
+    font-size: clamp(0.95rem, 1.8vw, 1.08rem);
+    line-height: 1.9;
+}
+
+.letter-message p + p {
+    margin-top: 18px;
+}
+
+.signature {
+    margin-top: 22px;
+    text-align: right;
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.6rem;
+    color: #c63d76;
+}
+
+/* ========================================
+   9. PROGRESS DOTS
+======================================== */
+
+.progress {
+    position: fixed;
+    z-index: 10;
+    left: 50%;
+    bottom: 20px;
+    display: flex;
+    gap: 9px;
+    transform: translateX(-50%);
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    background: rgba(92, 67, 93, 0.22);
+    transition: 0.4s ease;
+}
+
+.dot.active {
+    width: 34px;
+    background: linear-gradient(90deg, var(--pink), var(--purple));
+}
+
+/* ========================================
+   10. CONFETTI
+======================================== */
+
+.confetti {
+    position: fixed;
+    z-index: 20;
+    top: -30px;
+    width: 10px;
+    height: 18px;
+    border-radius: 4px;
+    pointer-events: none;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translate(var(--x), 110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* ========================================
+   11. MOBILE RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 600px) {
+    .slide {
+        padding: 12px;
+    }
+
+    .glass-card {
+        padding: 28px 18px;
+        border-radius: 24px;
+    }
+
+    .photo-grid {
+        gap: 9px;
+    }
+
+    .photo {
+        padding: 5px;
+        border-radius: 15px;
+    }
+
+    .photo img {
+        border-radius: 11px;
+    }
+
+    .caption {
+        font-size: 0.72rem;
+    }
+
+    .btn {
+        padding: 14px 20px;
+    }
+
+    .letter-message {
+        line-height: 1.72;
+    }
+}
